@@ -1,0 +1,111 @@
+.whatido {
+  position: relative;
+  overflow: hidden;
+}
+
+.whatido__bg-accent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.whatido__header {
+  margin-bottom: 56px;
+}
+
+.whatido__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.whatido__item {
+  background: var(--color-bg-card);
+  padding: 36px 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: var(--transition);
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.whatido--visible .whatido__item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease var(--delay),
+              transform 0.6s ease var(--delay),
+              background 0.3s;
+}
+
+.whatido__item:hover {
+  background: var(--color-bg-card-hover);
+  z-index: 1;
+}
+
+.whatido__item-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.whatido__item:hover .whatido__item-line {
+  transform: scaleX(1);
+}
+
+.whatido__item-icon {
+  font-size: 32px;
+  line-height: 1;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.whatido__item:hover .whatido__item-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.whatido__item-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.whatido__item-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .whatido__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .whatido__grid {
+    grid-template-columns: 1fr;
+  }
+}
