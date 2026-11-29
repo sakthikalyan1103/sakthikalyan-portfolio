@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { personalInfo } from '../../data/portfolioData';
+import { GitHubIcon, LinkedInIcon, GmailIconFull } from '../Icons/Icons';
 import './Contact.css';
 
 export default function Contact() {
@@ -42,19 +43,27 @@ export default function Contact() {
           </div>
 
           <div className="contact__cards">
-            {/* Email card */}
+            {/* Gmail card */}
             <div className="contact__card">
-              <div className="contact__card-icon">✉️</div>
-              <h3>Email</h3>
+              <div className="contact__card-icon contact__card-icon--svg" aria-hidden="true">
+                <GmailIconFull size={32} />
+              </div>
+              <h3>Gmail</h3>
               <p className="contact__card-value">{personalInfo.email}</p>
-              <button className="contact__card-action" onClick={handleCopyEmail}>
+              <button
+                className="contact__card-action"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+              >
                 {copied ? '✓ Copied!' : 'Copy email'}
               </button>
             </div>
 
             {/* LinkedIn card */}
             <div className="contact__card contact__card--featured">
-              <div className="contact__card-icon">💼</div>
+              <div className="contact__card-icon contact__card-icon--svg" aria-hidden="true">
+                <LinkedInIcon size={32} />
+              </div>
               <h3>LinkedIn</h3>
               <p className="contact__card-value">Connect professionally</p>
               <a
@@ -62,6 +71,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__card-action contact__card-action--link"
+                aria-label="Open LinkedIn profile"
               >
                 Open LinkedIn →
               </a>
@@ -69,7 +79,9 @@ export default function Contact() {
 
             {/* GitHub card */}
             <div className="contact__card">
-              <div className="contact__card-icon">🐙</div>
+              <div className="contact__card-icon contact__card-icon--svg" aria-hidden="true">
+                <GitHubIcon size={32} />
+              </div>
               <h3>GitHub</h3>
               <p className="contact__card-value">Check out my code</p>
               <a
@@ -77,6 +89,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__card-action contact__card-action--link"
+                aria-label="Open GitHub profile"
               >
                 Open GitHub →
               </a>
@@ -87,11 +100,9 @@ export default function Contact() {
             <a
               className="btn btn-primary contact__email-btn"
               href={`mailto:${personalInfo.email}`}
+              aria-label="Send me an email"
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
+              <GmailIconFull size={20} />
               Send me an email
             </a>
           </div>

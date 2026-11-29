@@ -28,11 +28,11 @@ export default function Experience() {
         <div className="experience__header">
           <span className="section-label">Career Timeline</span>
           <h2 className="section-title">
-            My <span className="gradient-text">journey</span> so far
+            My Journey <span className="gradient-text">So Far</span>
           </h2>
           <p className="section-subtitle">
-            Started in September 2024 and have been building, shipping, and learning
-            every step of the way.
+            From training in late 2024 to shipping features across multiple live products —
+            here's how my journey has unfolded.
           </p>
         </div>
 

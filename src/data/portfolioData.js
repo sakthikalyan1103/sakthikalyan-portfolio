@@ -14,14 +14,13 @@ export const personalInfo = {
     "My day-to-day involves developing new features, integrating APIs, squashing bugs, and continuously refining the user experience. I genuinely enjoy the craft — finding ways to make interfaces more intuitive, interactions smoother, and code cleaner.",
     "I'm still early in my career, and I'm fine with that. What matters to me is learning steadily, building things that work well, and being part of a team where good work is valued.",
   ],
-  careerStartDate: '25 September 2024',
-  experience: '1.5+',
+  // ISO date used for dynamic experience calculation — do not change format
+  careerStartDate: '2024-09-25',
   location: 'India',
 
-  // Placeholders — fill in with your actual links
-  github: 'https://github.com/your-username',
-  linkedin: 'https://linkedin.com/in/your-username',
-  email: 'your.email@example.com',
+  github: 'https://github.com/sakthikalyan1103',
+  linkedin: 'https://www.linkedin.com/in/sakthi-kalyan-s-260a5620b/',
+  email: 'sakthi1152003@gmail.com',
   resume: '/resume.pdf',
 };
 
@@ -143,38 +142,31 @@ export const whatIDo = [
 
 export const timeline = [
   {
-    date: 'September 2024',
-    title: 'Started Professional Career',
+    date: 'Sep 2024 – Dec 2024',
+    title: 'Training Period',
     description:
-      'Began my journey as a React Native developer, joining a product team and working on real-world mobile applications from day one.',
+      'Dedicated my first months to building a solid foundation — learning React, HTML, CSS, and React Native through structured training and hands-on practice.',
     type: 'start',
   },
   {
-    date: 'Late 2024',
-    title: 'Pet Caring Application',
+    date: 'Jan 2025 – Aug 2025',
+    title: 'Pet Care Application',
     description:
-      'Contributed to the Pet Caring platform — developed new features, resolved bugs, and improved the overall user experience of the mobile app.',
+      'Joined the Pet Care platform team — developed new features, resolved bugs, and improved the overall user experience of the mobile application.',
     type: 'project',
   },
   {
-    date: 'Early 2025',
-    title: 'DJ Music Request App',
+    date: 'Aug 2025 – Present',
+    title: 'DJ Application',
     description:
-      'Took on greater responsibility — built new features, integrated external APIs, improved performance, and fixed cross-platform issues.',
-    type: 'project',
+      'Took on greater responsibility with the DJ app — built new features, integrated external APIs, improved performance, and fixed cross-platform issues across iOS and Android.',
+    type: 'current',
   },
   {
-    date: '2025',
-    title: 'FitPath — Fitness Tracker',
+    date: 'May 2026 – Present',
+    title: 'Weight Loss Application',
     description:
-      'Worked on a social fitness application — built community features including posts, follow systems, progress tracking, and engagement flows.',
-    type: 'project',
-  },
-  {
-    date: 'Present',
-    title: 'Growing & Building',
-    description:
-      'Continuing to grow as a developer — sharpening React Native skills, deepening JavaScript knowledge, and exploring more of the frontend ecosystem.',
+      'Contributing to a social fitness application — building community features including posts, follow systems, progress tracking, and engagement flows alongside the DJ app.',
     type: 'current',
   },
 ];

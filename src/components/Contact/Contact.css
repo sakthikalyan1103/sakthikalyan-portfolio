@@ -100,6 +100,23 @@
   line-height: 1;
 }
 
+/* SVG icons inside contact cards */
+.contact__card-icon--svg {
+  font-size: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--color-text-secondary);
+  transition: var(--transition);
+}
+
+.contact__card:hover .contact__card-icon--svg {
+  color: var(--color-text-primary);
+  transform: scale(1.1);
+}
+
 .contact__card h3 {
   font-size: 15px;
   font-weight: 700;

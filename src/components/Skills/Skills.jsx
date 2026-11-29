@@ -1,14 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 import { skills } from '../../data/portfolioData';
+import { ReactIcon } from '../Icons/Icons';
 import './Skills.css';
 
+/*
+ * TECH_ICONS — icon renderer per technology.
+ * React & React Native use the official React atom SVG.
+ * Others use emoji for simplicity (no extra deps needed).
+ */
 const TECH_ICONS = {
-  HTML:        { icon: '🌐', color: '#e34f26' },
-  CSS:         { icon: '🎨', color: '#1572b6' },
-  JavaScript:  { icon: '⚡', color: '#f7df1e' },
-  React:       { icon: '⚛️', color: '#61dafb' },
-  'React Native': { icon: '📱', color: '#6366f1' },
-  'Node.js':   { icon: '🟢', color: '#339933' },
+  HTML:           { render: () => <span>🌐</span>, color: '#e34f26' },
+  CSS:            { render: () => <span>🎨</span>, color: '#1572b6' },
+  JavaScript:     { render: () => <span style={{ fontWeight: 700, fontSize: 15, color: '#f7df1e', fontFamily: 'monospace' }}>JS</span>, color: '#f7df1e' },
+  React:          { render: () => <ReactIcon size={20} color="#61DAFB" />, color: '#61dafb' },
+  'React Native': { render: () => <ReactIcon size={20} color="#61DAFB" />, color: '#61dafb' },
+  'Node.js':      { render: () => <span style={{ fontWeight: 700, fontSize: 13, color: '#339933', fontFamily: 'monospace' }}>Node</span>, color: '#339933' },
 };
 
 export default function Skills() {
@@ -50,20 +56,28 @@ export default function Skills() {
                 <div className="skills__cat-icon">{cat.icon}</div>
                 <div>
                   <h3 className="skills__cat-title">{cat.category}</h3>
-                  <span className="skills__cat-count">{cat.items.length} {cat.items.length === 1 ? 'technology' : 'technologies'}</span>
+                  <span className="skills__cat-count">
+                    {cat.items.length} {cat.items.length === 1 ? 'technology' : 'technologies'}
+                  </span>
                 </div>
               </div>
 
               <div className="skills__items">
                 {cat.items.map((skill, i) => {
-                  const meta = TECH_ICONS[skill] || { icon: '🔧', color: cat.color };
+                  const meta = TECH_ICONS[skill] || {
+                    render: () => <span>🔧</span>,
+                    color: cat.color,
+                  };
                   return (
                     <div
                       key={skill}
                       className="skills__item"
-                      style={{ '--skill-color': meta.color, '--item-delay': `${catIdx * 0.12 + i * 0.08}s` }}
+                      style={{
+                        '--skill-color': meta.color,
+                        '--item-delay': `${catIdx * 0.12 + i * 0.08}s`,
+                      }}
                     >
-                      <div className="skills__item-icon">{meta.icon}</div>
+                      <div className="skills__item-icon">{meta.render()}</div>
                       <span className="skills__item-name">{skill}</span>
                     </div>
                   );
@@ -73,7 +87,7 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Bottom marquee for extra visual interest */}
+        {/* Scrolling marquee */}
         <div className="skills__marquee-wrap">
           <div className="skills__marquee">
             {['HTML', 'CSS', 'JavaScript', 'React', 'React Native', 'Node.js', 'REST APIs', 'Git', 'VS Code', 'Mobile Dev', 'UI/UX', 'Performance'].map((t) => (
